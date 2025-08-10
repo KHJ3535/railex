@@ -1,95 +1,71 @@
-import Image from "next/image";
-import styles from "./page.module.css";
+import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
+import { Button } from "@/components/ui/button";
+import { Checkbox } from "@/components/ui/checkbox";
+import {
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog";
+import { Terminal } from "lucide-react";
 
 export default function Home() {
   return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <Image
-          className={styles.logo}
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol>
-          <li>
-            Get started by editing <code>app/page.tsx</code>.
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+    <div>
+      <Alert variant="destructive">
+        <Terminal />
+        <AlertTitle>Heads up!</AlertTitle>
+        <AlertDescription>
+          You can add components and dependencies to your app using the cli.
+        </AlertDescription>
+      </Alert>
+      <Button>Click me</Button>
+      <Checkbox />
+      <main className="flex min-h-screen items-center justify-center bg-gray-50">
+        <Dialog>
+          {/* 모달 열기 버튼 */}
+          <DialogTrigger asChild>
+            <Button className="rounded-full bg-pink-500 hover:bg-pink-600 text-white px-6 py-3 text-lg shadow-lg">
+              모달 열기
+            </Button>
+          </DialogTrigger>
 
-        <div className={styles.ctas}>
-          <a
-            className={styles.primary}
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className={styles.logo}
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-            className={styles.secondary}
-          >
-            Read our docs
-          </a>
-        </div>
+          {/* 모달 내용 */}
+          <DialogContent className="sm:max-w-[500px] rounded-2xl p-6 backdrop-blur-md border border-gray-200 shadow-2xl">
+            <DialogHeader>
+              <DialogTitle className="text-2xl font-bold text-gray-800">
+                예약하기
+              </DialogTitle>
+              <DialogDescription className="text-gray-500">
+                숙소 예약을 진행하시려면 아래 정보를 입력해주세요.
+              </DialogDescription>
+            </DialogHeader>
+
+            {/* 모달 본문 */}
+            <div className="space-y-4 mt-4">
+              <input
+                type="text"
+                placeholder="이름"
+                className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-pink-500"
+              />
+              <input
+                type="date"
+                className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:ring-2 focus:ring-pink-500"
+              />
+            </div>
+
+            <DialogFooter className="mt-6 flex justify-end gap-2">
+              <Button variant="outline">취소</Button>
+              <Button className="bg-pink-500 hover:bg-pink-600 text-white">
+                예약 완료
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
       </main>
-      <footer className={styles.footer}>
-        <a
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
     </div>
   );
 }
